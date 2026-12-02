@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hauskosten Renovierung</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a household money tool for two, calm and exact
+   IDEA the house itself: loam plaster, oak beams, sage of the garden
+   PICTURE one full-width budget bar: paid by category, earmarked hatched, the free part in sage
+   COLOUR loam field, plaster ground, oak ink, sage for what is still free
+   TYPE Hanken Grotesk 800 + 400
+   LAYOUT finding as title, bar, four figures; chart beside categories; bookings beside earmarked. Phone: stacked, add button fixed */
+:root{color-scheme:light dark;--bg:light-dark(#f4efe7,#1b1612);--ink:light-dark(#2a1d13,#f1e7da);--mute:light-dark(#6e5b4a,#b9a690);--line:light-dark(#dccfbe,#3a3028);--panel:light-dark(#fbf8f3,#241d17);--hero:light-dark(#d2b48c,#3b2c1f);--heroMute:light-dark(#4a3523,#d6c3aa);--free:light-dark(#3f6b4f,#8fbf9c);--freeInk:light-dark(#fff,#13221a);--warn:light-dark(#9b2f1f,#f08a73);--r:14px;--c1:light-dark(#7a4a2b,#d49a6a);--c2:light-dark(#6f7d5c,#9fae8a);--c3:light-dark(#a8643a,#c47b4f);--c4:light-dark(#4a3a2c,#e3cfb4);--c5:light-dark(#c98f5a,#a8693f);--c6:light-dark(#8e3f2f,#e07a62);--c7:light-dark(#b9a27e,#8c7556);--c8:light-dark(#9b8a74,#6d5d4b);--c9:light-dark(#5b4636,#c9b59a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3.4vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--hero)}
+.top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between;margin-bottom:14px;font-size:15px;color:var(--heroMute)}
+.top b{color:var(--ink);font-weight:800;font-size:17px}
+.topr{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.inst{min-height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--ink);background:none;color:var(--ink);font:600 14px "Hanken Grotesk",sans-serif;cursor:pointer}
+.inst[hidden]{display:none}
+h1{font:800 clamp(32px,5vw,52px)/1.05 "Hanken Grotesk",system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance;max-width:20ch}
+.lede{margin:0 0 24px;max-width:62ch;color:var(--heroMute);font-size:17px}
+.bar{display:flex;height:clamp(64px,9vw,96px);border-radius:var(--r);overflow:hidden;border:1px solid var(--ink);background:var(--bg)}
+.bar button{display:block;height:100%;border:0;padding:0;cursor:pointer;transition:flex-grow .6s,filter .2s}
+.bar button+button{border-left:1px solid var(--bg)}
+.bar button:hover{filter:brightness(1.12)}
+.pl{background:repeating-linear-gradient(135deg,var(--c) 0 3px,transparent 3px 9px)!important}
+.bar .fr{background:var(--free);min-width:6px;cursor:default}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--heroMute);margin-top:6px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--heroMute);margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.sw{width:14px;height:10px;display:inline-block;background:var(--ink)}
+.sw.h{background:repeating-linear-gradient(135deg,var(--ink) 0 2px,transparent 2px 5px)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin-top:22px}
+.kpi{padding:14px 16px;background:var(--bg);border-radius:var(--r);border:0;color:var(--ink);text-align:left;font:inherit}
+.kpi b{display:block;font:800 clamp(24px,3vw,32px)/1.1 "Hanken Grotesk",sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.kpi span{font-size:14px;color:var(--mute)}
+button.kpi{cursor:pointer}button.kpi span::after{content:" ✎";opacity:.6}
+.kpi.free{background:var(--free);color:var(--freeInk)}.kpi.free span{color:inherit;opacity:.85}
+.kpi.neg{background:var(--warn);color:#fff}
+.grid2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(16px,2.5vw,32px)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:clamp(16px,2vw,24px)}
+h2{font:800 22px/1.2 "Hanken Grotesk",sans-serif;letter-spacing:-.01em;margin:0 0 4px}
+.sub{margin:0 0 14px;color:var(--mute);font-size:15px}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px "Hanken Grotesk",sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.cat{display:grid;grid-template-columns:8.5em minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:9px 8px;margin:0 -8px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:15px "Hanken Grotesk",sans-serif;width:calc(100% + 16px);text-align:left;cursor:pointer;border-radius:8px}
+.cat:hover{background:color-mix(in srgb,var(--hero) 25%,transparent)}
+.cat .n::after{content:" ›";color:var(--mute)}
+.track{display:flex;height:14px;border-radius:4px;overflow:hidden}
+.track i{display:block;height:100%}
+.v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.v small{display:block;color:var(--mute);font-size:13px}
+.list{list-style:none;margin:0;padding:0}
+.list li>button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:11px 8px;margin:0 -8px;width:calc(100% + 16px);border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;border-radius:8px}
+.list li>button:hover{background:color-mix(in srgb,var(--hero) 25%,transparent)}
+.list li:last-child>button{border-bottom:0}
+.t{font-weight:600}.m{font-size:14px;color:var(--mute)}
+.a{text-align:right;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--c)}
+.pill{display:inline-block;font-size:13px;padding:0 8px;border-radius:99px;border:1px solid var(--line);margin-left:6px;white-space:nowrap}
+.empty{padding:14px 0;color:var(--mute)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+input,select{font:16px "Hanken Grotesk",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 12px;width:100%}
+.tools input{flex:1 1 12em;width:auto}.tools select{flex:0 1 11em;width:auto}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--free);outline-offset:2px}
+.link{margin-top:8px;background:none;border:0;color:var(--ink);font:600 15px "Hanken Grotesk",sans-serif;text-decoration:underline;min-height:44px;cursor:pointer;padding:0}
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));min-height:54px;padding:0 24px;border:0;border-radius:30px;background:var(--ink);color:var(--bg);font:600 16px "Hanken Grotesk",sans-serif;cursor:pointer;box-shadow:0 6px 18px rgb(0 0 0/.2);z-index:5}
+.fab[hidden]{display:none}
+dialog{border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink);padding:22px;width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}
+dialog::backdrop{background:rgb(20 12 6/.5)}
+dialog form{display:grid;gap:12px}
+dialog label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.seg{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:14px}
+.seg button{flex:1;font:600 15px "Hanken Grotesk",sans-serif;color:var(--ink);background:none;border:0;border-radius:10px;min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:6px}
+.btn{min-height:44px;padding:0 18px;border-radius:12px;font:600 15px "Hanken Grotesk",sans-serif;cursor:pointer;border:1px solid var(--line);background:none;color:var(--ink)}
+.btn.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.del{color:var(--warn);margin-right:auto}
+.dh{display:flex;justify-content:space-between;align-items:start;gap:12px}
+.x{border:0;background:none;color:var(--ink);font-size:26px;line-height:1;min-width:44px;min-height:44px;cursor:pointer}
+.beleg{font-size:14px}.beleg a{color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;display:flex;gap:14px;align-items:center;z-index:9;font-size:15px;max-width:calc(100vw - 32px)}
+.toast[hidden]{display:none}
+.toast button{background:none;border:0;color:inherit;font:600 15px "Hanken Grotesk",sans-serif;text-decoration:underline;cursor:pointer;min-height:36px}
+.login{position:fixed;inset:0;background:var(--hero);display:grid;place-items:center;padding:16px;z-index:20}
+.login[hidden]{display:none}
+.lcard{background:var(--bg);border-radius:18px;padding:24px;width:min(420px,100%);display:grid;gap:12px}
+.lcard label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.lcard .chk{display:flex;gap:8px;align-items:center}.lcard .chk input{width:20px;min-height:20px}
+.lerr{color:var(--warn);margin:0;min-height:1.2em;font-size:14px}
+.status{font-size:14px;color:var(--mute);margin:20px 0 80px}
+@media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.cat{grid-template-columns:minmax(0,1fr) auto}.cat .track{grid-column:1/-1;grid-row:2}.lede{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.bar button{transition:none}}
+</style></head>
+<body>
+<section class="band hero"><div class="wrap">
+<div class="top"><b>Hausrenovierung</b><span class="topr"><span id="sync">Lade Daten …</span><button class="inst" id="pwBtn" hidden>Passwörter</button><button class="inst" id="logout" hidden>Abmelden</button></span></div>
+<h1 id="h1">Hausrenovierung</h1><p class="lede" id="lede"></p>
+<div class="bar" id="bar" role="group" aria-label="Budgetaufteilung"></div><div class="scale"><span>0 €</span><span id="scaleMax"></span></div>
+<div class="legend" id="barLegend"></div>
+<div class="kpis" id="kpis"></div>
+</div></section>
+<section class="band"><div class="wrap grid2">
+<div class="card"><h2 id="chartH">Ausgabenverlauf</h2><p class="sub">Bezahlt seit Juni, gestrichelt die vorgemerkten Zahlungen mit Termin</p><div class="fig"><svg id="chart"></svg></div></div>
+<div class="card"><h2>Nach Kategorie</h2><p class="sub">Antippen zeigt alle Buchungen dahinter</p><div id="cats"></div>
+<div class="legend" style="color:var(--mute)"><span><i class="sw"></i>bezahlt</span><span><i class="sw h"></i>vorgemerkt</span></div></div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap grid2">
+<div class="card"><h2>Buchungen</h2><p class="sub" id="txCount"></p>
+<div class="tools"><input id="q" type="search" placeholder="Suchen, z. B. Baumarkt" aria-label="Buchungen durchsuchen"><select id="fk" aria-label="Kategorie filtern"></select></div>
+<ul class="list" id="tx"></ul><button class="link" id="more" hidden></button></div>
+<div class="card"><h2>Vorgemerkt</h2><p class="sub" id="plSub"></p><ul class="list" id="pl"></ul></div>
+</div><p class="wrap status" id="status"></p></section>
+<button class="fab" id="add" hidden>+ Eintrag</button>
+<div class="toast" id="toast" role="status" hidden><span id="toastT"></span><button id="toastU" hidden>Rückgängig</button></div>
+
+<dialog id="dlg"><form id="f">
+<div class="dh"><h2 id="fTitle">Neuer Eintrag</h2><button type="button" class="x" data-close aria-label="Schließen">×</button></div>
+<div class="seg" id="typ" role="group" aria-label="Art"><button type="button" data-t="tx">Bezahlt</button><button type="button" data-t="plan">Vorgemerkt</button></div>
+<div class="row2"><label>Betrag in €<input id="fb" inputmode="decimal" required placeholder="0,00" autocomplete="off"></label><label>Datum <span id="fdHint"></span><input id="fd" type="date"></label></div>
+<label>Empfänger oder Vorhaben<input id="fe" required placeholder="z. B. Hagebaumarkt" autocomplete="off"></label>
+<label>Notiz<input id="fz" placeholder="z. B. Lehmputz Dachgeschoss" autocomplete="off"></label>
+<div class="row2"><label>Kategorie<select id="fc"></select></label><label id="fsL">Status<select id="fs"><option>Schätzung</option><option>Angebot</option><option>beauftragt</option></select></label></div>
+<label id="fbL">Beleg (Foto oder PDF)<input id="ff" type="file" accept="image/*,application/pdf"></label>
+<div class="beleg" id="fBeleg"></div>
+<div class="acts"><button type="button" class="btn del" id="fDel" hidden>Löschen</button><button type="button" class="btn" id="fPaid" hidden>Als bezahlt buchen</button><button class="btn go" id="fSave">Speichern</button></div>
+</form></dialog>
+
+<dialog id="catDlg"><div class="dh"><div><h2 id="cTitle"></h2><p class="sub" id="cSub"></p></div><button type="button" class="x" data-close aria-label="Schließen">×</button></div>
+<ul class="list" id="cList"></ul><div class="acts"><button class="btn go" id="cAdd">+ Eintrag in dieser Kategorie</button></div></dialog>
+
+<dialog id="budDlg"><form id="bf"><div class="dh"><h2>Gesamtbudget</h2><button type="button" class="x" data-close aria-label="Schließen">×</button></div>
+<label>Betrag in €<input id="bb" inputmode="decimal" required></label><div class="acts"><button class="btn go">Speichern</button></div></form></dialog>
+<div class="login" id="login" hidden><form id="loginF" class="lcard"><h2>Hausrenovierung</h2><p class="sub">Bitte Passwort eingeben. Mit dem Lese-Passwort könnt ihr alles ansehen, mit dem Bearbeiten-Passwort auch ändern.</p>
+<label>Passwort<input id="lpw" type="password" autocomplete="current-password" required></label>
+<label class="chk"><input id="lrem" type="checkbox" checked> Auf diesem Gerät merken</label>
+<p class="lerr" id="lerr" role="alert"></p><button class="btn go" id="lgo">Öffnen</button></form></div>
+<dialog id="pwDlg"><form id="pf"><div class="dh"><h2>Passwort ändern</h2><button type="button" class="x" data-close aria-label="Schließen">×</button></div>
+<label>Welches<select id="pwhich"><option value="read">Lese-Passwort (nur ansehen)</option><option value="edit">Bearbeiten-Passwort</option></select></label>
+<label>Neues Passwort<input id="pnew" type="text" minlength="8" required autocomplete="off"></label><p class="lerr" id="perr" role="alert"></p>
+<div class="acts"><button class="btn go">Speichern</button></div></form></dialog>
+<script>
+{
+const CATS=["Dachausbau","Wintergarten","Küche","Außen & Fachwerk","Materialien","Fußboden","Möbel","Handwerker","Sonstiges"];
+const S={tx:[],plan:[],budget:90000,ready:{tx:false,plan:false},db:null,assets:null,canWrite:false};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=v=>{const n=Number(v);return isFinite(n)?n:0};
+const eur=(n,d=0)=>num(n).toLocaleString("de-DE",{minimumFractionDigits:d,maximumFractionDigits:d})+" €";
+const isoOk=s=>/^\d{4}-\d{2}-\d{2}$/.test(String(s||""));
+const dt=s=>isoOk(s)?new Date(s+"T12:00").toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit",year:"numeric"}):"ohne Termin";
+const today=()=>new Date().toISOString().slice(0,10);
+const allCats=()=>{const c=[...CATS];[...S.tx,...S.plan].forEach(r=>{if(r.k&&!c.includes(r.k))c.push(String(r.k))});return c};
+const col=k=>`var(--c${(allCats().indexOf(k)%9)+1})`;
+let shown=8,typ="tx",editing=null,curCat=null;
+function sums(){const s={};allCats().forEach(k=>s[k]={b:0,p:0});S.tx.forEach(t=>s[t.k]&&(s[t.k].b+=num(t.b)));S.plan.forEach(p=>s[p.k]&&(s[p.k].p+=num(p.b)));return s}
+function row(r,kind){const pl=kind==="plan";return `<li><button data-kind="${kind}" data-id="${esc(r.id)}"><span class="t"><i class="dot" style="--c:${col(r.k)}"></i>${esc(r.e)}</span><span class="a">${eur(r.b,pl?0:2)}</span><span class="m">${pl?(isoOk(r.d)?"fällig bis "+dt(r.d):"ohne Termin"):dt(r.d)}, ${esc(r.k)}${r.z?", "+esc(r.z):""}${r.beleg?" · Beleg":""}${pl?`<span class="pill">${esc(r.s||"geplant")}</span>`:""}</span></button></li>`}
+function render(){
+ const C=sums(),B=num(S.budget),spent=S.tx.reduce((a,t)=>a+num(t.b),0),plan=S.plan.reduce((a,p)=>a+num(p.b),0),free=B-spent-plan;
+ if(S.ready.tx&&S.ready.plan){$("h1").textContent=free>=0?`Noch ${eur(free)} frei. Der Rest ist bezahlt oder vorgemerkt.`:`${eur(-free)} über Budget, wenn alles Vorgemerkte kommt.`;
+  const big=S.plan.slice().sort((a,b)=>num(b.b)-num(a.b))[0];
+  $("lede").textContent=`Von ${eur(B)} sind ${eur(spent)} bezahlt und ${eur(plan)} für ${S.plan.length} Vorhaben vorgemerkt.`+(big?` Der größte offene Posten: ${big.e} mit ${eur(big.b)}.`:"");}
+ const order=allCats().filter(k=>C[k].b>0).sort((a,b)=>C[b].b-C[a].b);
+ $("bar").innerHTML=order.map(k=>`<button style="flex-grow:${C[k].b};background:${col(k)}" data-cat="${esc(k)}" title="${esc(k)}: ${eur(C[k].b)} bezahlt" aria-label="${esc(k)}, ${eur(C[k].b)} bezahlt"></button>`).join("")
+  +S.plan.slice().sort((a,b)=>num(b.b)-num(a.b)).map(p=>`<button class="pl" style="flex-grow:${num(p.b)};--c:${col(p.k)}" data-cat="${esc(p.k)}" title="${esc(p.e)}: ${eur(p.b)} vorgemerkt" aria-label="${esc(p.e)}, ${eur(p.b)} vorgemerkt"></button>`).join("")
+  +(free>0?`<button class="fr" style="flex-grow:${free}" title="frei: ${eur(free)}" aria-label="frei ${eur(free)}" tabindex="-1"></button>`:"");
+ $("scaleMax").textContent=eur(Math.max(B,spent+plan));
+ $("barLegend").innerHTML=`<span><i class="sw"></i>bezahlt ${eur(spent)}</span><span><i class="sw h"></i>vorgemerkt ${eur(plan)}</span><span><i class="sw" style="background:var(--free)"></i>frei ${eur(Math.max(free,0))}</span>`;
+ $("kpis").innerHTML=`<button class="kpi" id="kBud"><span>Gesamtbudget</span><b>${eur(B)}</b></button><div class="kpi"><span>Bezahlt</span><b>${eur(spent)}</b></div><div class="kpi"><span>Vorgemerkt</span><b>${eur(plan)}</b></div><div class="kpi ${free>=0?"free":"neg"}"><span>${free>=0?"Noch frei":"Über Budget"}</span><b>${eur(Math.abs(free))}</b></div>`;
+ const mx=Math.max(1,...allCats().map(k=>C[k].b+C[k].p));
+ $("cats").innerHTML=allCats().filter(k=>C[k].b+C[k].p>0).sort((a,b)=>(C[b].b+C[b].p)-(C[a].b+C[a].p)).map(k=>`<button class="cat" data-cat="${esc(k)}"><span class="n">${esc(k)}</span><span class="track"><i style="width:${C[k].b/mx*100}%;background:${col(k)}"></i><i class="pl" style="width:${C[k].p/mx*100}%;--c:${col(k)}"></i></span><span class="v">${eur(C[k].b+C[k].p)}${C[k].p?`<small>davon ${eur(C[k].p)} vorgemerkt</small>`:""}</span></button>`).join("")||`<p class="empty">Noch keine Einträge.</p>`;
+ const q=$("q").value.trim().toLowerCase(),fk=$("fk").value;
+ const L=S.tx.filter(t=>(!fk||t.k===fk)&&(!q||[t.e,t.z,t.k].join(" ").toLowerCase().includes(q))).sort((a,b)=>String(b.d).localeCompare(String(a.d)));
+ $("txCount").textContent=`${L.length} Buchungen, zusammen ${eur(L.reduce((a,t)=>a+num(t.b),0),2)}`;
+ $("tx").innerHTML=L.slice(0,shown).map(t=>row(t,"tx")).join("")||`<li class="empty">${S.ready.tx?"Keine Buchung passt zur Suche.":"Lade …"}</li>`;
+ $("more").hidden=L.length<=shown;$("more").textContent=`Alle ${L.length} anzeigen`;
+ $("plSub").textContent=`${S.plan.length} Posten, zusammen ${eur(plan)}.`+(S.canWrite&&S.db?" Antippen zum Bearbeiten oder Bezahlt-Buchen.":"");
+ $("pl").innerHTML=S.plan.slice().sort((a,b)=>(isoOk(a.d)?a.d:"9").localeCompare(isoOk(b.d)?b.d:"9")).map(p=>row(p,"plan")).join("")||`<li class="empty">Nichts vorgemerkt.</li>`;
+ const fkv=$("fk").value;$("fk").innerHTML=`<option value="">Alle Kategorien</option>`+allCats().map(k=>`<option>${esc(k)}</option>`).join("");$("fk").value=fkv;
+ if(curCat&&$("catDlg").open)openCat(curCat);
+ draw();
+}
+const s=$("chart");
+function draw(){
+ const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const B=num(S.budget),txs=S.tx.filter(t=>isoOk(t.d)).sort((a,b)=>a.d.localeCompare(b.d));
+ const first=txs[0]?txs[0].d.slice(0,8)+"01":today().slice(0,8)+"01",dated=S.plan.filter(p=>isoOk(p.d)).sort((a,b)=>a.d.localeCompare(b.d));
+ const lastPlan=dated.length?dated[dated.length-1].d:today(),endD=[lastPlan,today()].sort()[1];
+ const t0=+new Date(first),t1=Math.max(+new Date(endD)+15*864e5,t0+30*864e5);
+ const m={l:8,r:W<520?84:110,t:18,b:28};
+ const total=S.tx.reduce((a,t)=>a+num(t.b),0),due=dated.reduce((a,p)=>a+num(p.b),0),ymax=Math.max(B,total+due)*1.02;
+ const x=d=>m.l+(+new Date(d)-t0)/(t1-t0)*(W-m.l-m.r),y=v=>H-m.b-v/ymax*(H-m.t-m.b);
+ let c=0,p="M"+x(first)+","+y(0);txs.forEach(t=>{p+="L"+x(t.d)+","+y(c);c+=num(t.b);p+="L"+x(t.d)+","+y(c)});const tday=today();p+="L"+x(tday)+","+y(c);
+ let fc=c,fp="M"+x(tday)+","+y(c);dated.forEach(pp=>{const d=pp.d<tday?tday:pp.d;fp+="L"+x(d)+","+y(fc);fc+=num(pp.b);fp+="L"+x(d)+","+y(fc)});
+ const months=[];for(let d=new Date(first);+d<=t1;d.setMonth(d.getMonth()+1))months.push(d.toISOString().slice(0,10));
+ const step=W<520?2:1,gstep=ymax>60000?30000:ymax>20000?10000:5000,grid=[];for(let v=0;v<=ymax;v+=gstep)grid.push(v);
+ const k=v=>v>=1000?Math.round(v/1000)+" T€":v+" €";
+ s.innerHTML=grid.map(v=>`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${W-m.r+8}" y="${y(v)+4}">${k(v)}</text>`).join("")
+ +`<line x1="${m.l}" x2="${W-m.r}" y1="${y(B)}" y2="${y(B)}" stroke="var(--free)" stroke-width="2"/><text x="${m.l+4}" y="${y(B)-8}" style="fill:var(--ink)">Budget ${k(B)}</text>`
+ +months.filter((d,i)=>i%step===0).map(d=>`<text x="${x(d)}" y="${H-8}">${new Date(d).toLocaleDateString("de-DE",{month:"short"})}</text>`).join("")
+ +`<path d="${p}L${x(tday)},${y(0)}Z" fill="var(--c1)" opacity=".16"/><path d="${p}" fill="none" stroke="var(--c1)" stroke-width="2.5"/>`
+ +(dated.length?`<path d="${fp}" stroke="var(--c1)" stroke-width="2.5" stroke-dasharray="6 5" fill="none"/><circle cx="${x(endD)}" cy="${y(fc)}" r="4.5" fill="var(--panel)" stroke="var(--c1)" stroke-width="2"/><text x="${W-m.r+8}" y="${y(fc)+(Math.abs(y(fc)-y(B))<16?18:4)}" style="fill:var(--ink);font-weight:600">${W<520?k(fc):eur(fc)}</text>`:"")
+ +`<circle cx="${x(tday)}" cy="${y(c)}" r="4.5" fill="var(--c1)"/><text x="${x(tday)-8}" y="${y(c)-10}" text-anchor="end" style="fill:var(--ink)">heute ${eur(c)}</text>`;
+ $("chartH").textContent=dated.length?`Bis ${dt(endD).slice(0,6)} steigen die Ausgaben auf ${eur(fc)}`:"Ausgabenverlauf";
+}
+const ro=new ResizeObserver(draw);ro.observe(s);
+function openCat(k){curCat=k;$("cAdd").hidden=!S.canWrite;const t=S.tx.filter(r=>r.k===k).sort((a,b)=>String(b.d).localeCompare(String(a.d))),p=S.plan.filter(r=>r.k===k);
+ const sb=t.reduce((a,r)=>a+num(r.b),0),sp=p.reduce((a,r)=>a+num(r.b),0);
+ $("cTitle").textContent=k;$("cSub").textContent=`${eur(sb,2)} bezahlt in ${t.length} Buchungen`+(sp?`, ${eur(sp)} vorgemerkt`:"");
+ $("cList").innerHTML=(p.length?`<li class="m" style="padding-top:4px">Vorgemerkt</li>`+p.map(r=>row(r,"plan")).join(""):"")+(t.length?`<li class="m" style="padding-top:12px">Bezahlt</li>`+t.map(r=>row(r,"tx")).join(""):"")||`<li class="empty">Noch nichts in dieser Kategorie.</li>`;
+ if(!$("catDlg").open)$("catDlg").showModal()}
+function setTyp(t){typ=t;document.querySelectorAll("#typ button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t));$("fsL").hidden=t!=="plan";$("fdHint").textContent=t==="plan"?"(optional, Fälligkeit)":""}
+function openForm(kind,id,cat){editing=id?{kind,id}:null;const r=id?S[kind].find(x=>x.id===id):null;
+ $("f").reset();$("fc").innerHTML=allCats().map(k=>`<option>${esc(k)}</option>`).join("");
+ setTyp(kind);$("typ").hidden=!!id;$("fTitle").textContent=id?(kind==="plan"?"Vorgemerkt bearbeiten":"Buchung bearbeiten"):"Neuer Eintrag";
+ $("fb").value=r?String(num(r.b)).replace(".",","):"";$("fd").value=r?(isoOk(r.d)?r.d:""):(kind==="tx"?today():"");$("fe").value=r?r.e||"":"";$("fz").value=r?r.z||"":"";
+ $("fc").value=r?r.k:(cat||"Materialien");$("fs").value=r?.s||"Schätzung";
+ $("fBeleg").innerHTML=r?.beleg?.id?`Beleg: <a id="blink" target="_blank" rel="noopener">${esc(r.beleg.name||"öffnen")}</a>`:"";if(r?.beleg?.id)belegLink(r.beleg.id,$("blink"));
+ $("fbL").hidden=!S.assets;$("fDel").hidden=!id;$("fPaid").hidden=!(id&&kind==="plan");
+ $("dlg").showModal();setTimeout(()=>$("fb").focus(),50)}
+function readForm(){const b=parseFloat($("fb").value.replace(/\s|€/g,"").replace(/\.(?=\d{3})/g,"").replace(",","."));
+ if(!(b>0)){$("fb").setCustomValidity("Bitte einen Betrag über 0 eingeben");$("fb").reportValidity();$("fb").setCustomValidity("");return null}
+ const r={b:Math.round(b*100)/100,d:$("fd").value||"",e:$("fe").value.trim(),z:$("fz").value.trim(),k:$("fc").value};if(typ==="plan")r.s=$("fs").value;else if(!r.d)r.d=today();return r}
+let undoFn=null,tT;function toast(msg,undo){$("toastT").textContent=msg;undoFn=undo||null;$("toastU").hidden=!undo;$("toast").hidden=false;clearTimeout(tT);tT=setTimeout(()=>$("toast").hidden=true,6000)}
+$("toastU").addEventListener("click",async()=>{$("toast").hidden=true;if(undoFn)await undoFn()});
+async function write(fn,okMsg,undo){try{await fn();if(okMsg)toast(okMsg,undo)}catch(e){const c=e&&e.code;toast(c==="invalid_argument"?"Keine Berechtigung zum Speichern.":c==="quota_exceeded"?"Speicher voll, bitte alte Einträge löschen.":"Speichern fehlgeschlagen, bitte nochmal versuchen.");if(c==="invalid_argument"){S.canWrite=false;$("add").hidden=true}throw e}}
+const clean=o=>{const r={...o};delete r.id;return r};
+$("f").addEventListener("submit",async e=>{e.preventDefault();const r=readForm();if(!r||!S.db)return;
+ const kind=editing?editing.kind:typ,old=editing?S[kind].find(x=>x.id===editing.id):null;
+ if(old?.beleg)r.beleg=old.beleg;
+ $("fSave").disabled=true;
+ try{const f=$("ff").files[0];if(f&&S.assets){$("fSave").textContent="Lade Beleg hoch …";const a=await S.assets.upload(f);r.beleg={id:a.id,name:f.name,type:a.contentType}}
+  r.at=Date.now();
+  if(old)await write(()=>S.db.doc(kind+"/"+old.id).set(r),"Gespeichert.",()=>S.db.doc(kind+"/"+old.id).set(clean(old)));
+  else await write(()=>S.db.collection(kind).add(r),kind==="plan"?"Vorgemerkt.":"Buchung gespeichert.");
+  $("dlg").close()}catch(err){if(!err?.code)toast("Beleg konnte nicht hochgeladen werden.")}
+ finally{$("fSave").disabled=false;$("fSave").textContent="Speichern"}});
+$("fDel").addEventListener("click",async()=>{if(!editing)return;const {kind,id}=editing,old=S[kind].find(x=>x.id===id);$("dlg").close();
+ await write(()=>S.db.doc(kind+"/"+id).delete(),"Gelöscht.",()=>S.db.doc(kind+"/"+id).set(clean(old))).catch(()=>{})});
+$("fPaid").addEventListener("click",async()=>{if(!editing)return;const r=readForm();if(!r)return;const old=S.plan.find(x=>x.id===editing.id);delete r.s;if(!r.d||r.d>today())r.d=today();r.at=Date.now();$("dlg").close();
+ try{const ref=await S.db.collection("tx").add(r);await S.db.doc("plan/"+old.id).delete();toast("Als bezahlt gebucht.",async()=>{await S.db.doc("plan/"+old.id).set(clean(old));await ref.delete()})}catch(e){toast("Speichern fehlgeschlagen.")}});
+document.querySelectorAll("#typ button").forEach(b=>b.addEventListener("click",()=>setTyp(b.dataset.t)));
+document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>b.closest("dialog").close()));
+$("catDlg").addEventListener("close",()=>curCat=null);
+document.addEventListener("click",e=>{const c=e.target.closest("[data-cat]");if(c){openCat(c.dataset.cat);return}
+ const it=e.target.closest("[data-kind]");if(it){if(!S.canWrite||!S.db)return;if($("catDlg").open)$("catDlg").close();openForm(it.dataset.kind,it.dataset.id);return}
+ if(e.target.closest("#kBud")&&S.canWrite&&S.db){$("bb").value=String(S.budget).replace(".",",");$("budDlg").showModal()}});
+$("cAdd").addEventListener("click",()=>{const k=curCat;$("catDlg").close();openForm("tx",null,k)});
+$("bf").addEventListener("submit",async e=>{e.preventDefault();const v=parseFloat($("bb").value.replace(/\.(?=\d{3})/g,"").replace(",","."));if(!(v>0))return;const old=S.budget;$("budDlg").close();
+ await write(()=>S.db.doc("meta/settings").set({budget:v}),"Budget geändert.",()=>S.db.doc("meta/settings").set({budget:old})).catch(()=>{})});
+$("add").addEventListener("click",()=>openForm("tx"));
+$("q").addEventListener("input",()=>{shown=8;render()});$("fk").addEventListener("change",()=>{shown=8;render()});
+$("more").addEventListener("click",()=>{shown=1e9;render()});
+render();
+const SB="https://towpmroicvnsbobktsfz.supabase.co",KEY="sb_publishable_-QgQ6wlQVClXnZlKveY0LA_hAscxxlI";
+let PW="";try{PW=localStorage.getItem("hk_pw")||""}catch(e){}
+const ERR={falsches_passwort:"Falsches Passwort.",nur_lesen:"Mit diesem Passwort kannst du nur ansehen.",zu_viele_versuche:"Zu viele Fehlversuche. Bitte 10 Minuten warten.",zu_kurz:"Mindestens 8 Zeichen."};
+async function rpc(fn,args){const r=await fetch(`${SB}/rest/v1/rpc/${fn}`,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify(args)});
+ const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}
+ if(!r.ok){const m=(j&&j.message)||"";const k=Object.keys(ERR).find(x=>m.includes(x));const e=new Error(k?ERR[k]:"Server nicht erreichbar.");e.code=k==="nur_lesen"?"invalid_argument":(k||"unavailable");throw e}return j}
+async function fnCall(body){const r=await fetch(`${SB}/functions/v1/hk-beleg`,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify({...body,p:PW})});if(!r.ok)throw new Error("beleg");return r.json()}
+let busy=false;
+async function load(){if(busy)return;busy=true;try{const d=await rpc("hk_load",{p:PW});
+ S.role=d.role;S.canWrite=d.role==="edit";S.ro=!S.canWrite;S.budget=num(d.budget)||90000;
+ S.tx=(d.tx||[]).map(r=>({...r,b:num(r.b),d:r.d||""}));S.plan=(d.plan||[]).map(r=>({...r,b:num(r.b),d:r.d||""}));
+ S.ready.tx=S.ready.plan=true;S.db=DB;S.assets=S.canWrite?ASSETS:null;$("add").hidden=!S.canWrite;
+ $("sync").textContent=S.canWrite?"Bearbeiten":"Nur ansehen";$("logout").hidden=false;$("pwBtn").hidden=!S.canWrite;$("status").textContent="";$("login").hidden=true;render()}
+ finally{busy=false}}
+const DB={doc(path){const [kind,id]=path.split("/");return{
+  set:async r=>{if(kind==="meta")await rpc("hk_budget",{p:PW,v:r.budget});else await rpc("hk_save",{p:PW,kind,r:{...r,id}});await load()},
+  delete:async()=>{await rpc("hk_delete",{p:PW,kind,v_id:id});await load()}}},
+ collection(kind){return{add:async r=>{const id=await rpc("hk_save",{p:PW,kind,r});await load();return DB.doc(kind+"/"+id)}}}};
+const ASSETS={upload:async f=>{const u=await fnCall({action:"upload",name:f.name,type:f.type});
+ const r=await fetch(u.signedUrl,{method:"PUT",headers:{"Content-Type":f.type||"application/octet-stream","x-upsert":"false"},body:f});if(!r.ok)throw new Error("upload");return{id:u.path,contentType:f.type}}};
+async function belegLink(path,a){try{const u=await fnCall({action:"view",path});if(u.signedUrl&&/^https:\/\//.test(u.signedUrl))a.href=u.signedUrl}catch(e){a.textContent="Beleg nicht abrufbar"}}
+$("loginF").addEventListener("submit",async e=>{e.preventDefault();PW=$("lpw").value;$("lerr").textContent="";$("lgo").disabled=true;
+ try{await load();try{if($("lrem").checked)localStorage.setItem("hk_pw",PW)}catch(_){}}catch(err){$("lerr").textContent=err.message;PW=""}finally{$("lgo").disabled=false}});
+$("logout").addEventListener("click",()=>{try{localStorage.removeItem("hk_pw")}catch(e){}location.reload()});
+$("pwBtn").addEventListener("click",()=>{$("pf").reset();$("perr").textContent="";$("pwDlg").showModal()});
+$("pf").addEventListener("submit",async e=>{e.preventDefault();const which=$("pwhich").value,n=$("pnew").value;
+ try{await rpc("hk_password",{p:PW,which,newpw:n});if(which==="edit"){PW=n;try{if(localStorage.getItem("hk_pw"))localStorage.setItem("hk_pw",n)}catch(_){}}$("pwDlg").close();toast(which==="edit"?"Bearbeiten-Passwort geändert.":"Lese-Passwort geändert.")}catch(err){$("perr").textContent=err.message}});
+setInterval(()=>{if(PW&&document.visibilityState==="visible"&&!document.querySelector("dialog[open]"))load().catch(()=>{})},60000);
+document.addEventListener("visibilitychange",()=>{if(PW&&document.visibilityState==="visible")load().catch(()=>{})});
+if(PW)load().catch(err=>{$("login").hidden=false;$("lerr").textContent=err.message;$("sync").textContent=""});else{$("login").hidden=false;$("sync").textContent=""}
+}
+</script>
+</body></html>
